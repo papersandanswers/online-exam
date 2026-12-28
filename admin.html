@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,15 +52,12 @@ tr:hover td{background:#f8fbff}
 .badge-pending{background:#fff3e0;color:#ef6c00}
 .checkbox-list{border:1px solid #ccd6e0;border-radius:8px;padding:12px;max-height:250px;overflow-y:auto}
 .checkbox-item{display:flex;align-items:center;gap:8px;padding:7px;border-bottom:1px solid #eee}
-.checkbox-item:last-child{border-bottom:none}
 .checkbox-item input{width:auto}
 .selected-count{margin-top:8px;color:#1565c0;font-weight:bold}
 .empty{text-align:center;padding:25px;color:#777}
 .file-info,.small-text{margin-top:6px;color:#666;font-size:12px}
 .result-form{background:#f8fbff;padding:15px;border-radius:10px}
 .no-photo{color:#999;font-size:12px}
-.submission-linked{color:#2e7d32;font-weight:bold;font-size:12px}
-.submission-not-linked{color:#ef6c00;font-size:12px}
 .photo-modal{display:none;position:fixed;z-index:99999;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px}
 .photo-modal.show{display:flex}
 .photo-modal-content{width:min(1100px,96vw);height:min(90vh,800px);background:white;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
@@ -70,8 +68,6 @@ tr:hover td{background:#f8fbff}
 .photo-modal-footer{background:white;padding:10px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
 .photo-counter{font-weight:bold;color:#555;min-width:100px;text-align:center}
 .photo-nav{padding:8px 15px}
-.photo-all-button{background:#607d8b;color:white}
-.result-declared-note{margin-top:8px;color:#2e7d32;font-size:12px;font-weight:bold}
 @media(max-width:900px){.summary{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-group.full{grid-column:auto}}
 @media(max-width:600px){.summary{grid-template-columns:1fr 1fr}.container{padding:10px}.section{padding:15px}.header{padding:15px}.header h1{font-size:20px}.photo-modal{padding:5px}.photo-modal-content{width:100%;height:95vh}}
 </style>
@@ -98,8 +94,7 @@ tr:hover td{background:#f8fbff}
 
 <div id="message" class="message"></div>
 
-<!-- STUDENT MANAGEMENT -->
-<div class="section">
+<section class="section">
 <h2>Student Management</h2>
 <div class="form-grid">
     <div class="form-group"><label>Student ID</label><input id="studentId" placeholder="Enter student ID"></div>
@@ -113,10 +108,9 @@ tr:hover td{background:#f8fbff}
 <tbody id="studentTableBody"></tbody>
 </table>
 </div>
-</div>
+</section>
 
-<!-- SUBJECT MANAGEMENT -->
-<div class="section">
+<section class="section">
 <h2>Subject Management</h2>
 <div class="form-grid">
     <div class="form-group"><label>Subject Name</label><input id="subjectName" placeholder="Enter subject name"></div>
@@ -129,10 +123,9 @@ tr:hover td{background:#f8fbff}
 <tbody id="subjectTableBody"></tbody>
 </table>
 </div>
-</div>
+</section>
 
-<!-- ASSIGN SUBJECTS -->
-<div class="section">
+<section class="section">
 <h2>Assign Subjects to Student</h2>
 <div class="form-group">
 <label>Select Student</label>
@@ -144,10 +137,9 @@ tr:hover td{background:#f8fbff}
 <div class="selected-count" id="selectedSubjectCount">Selected: 0 / 10</div>
 <br>
 <button class="btn-primary" onclick="saveAssignments()">Save Assigned Subjects</button>
-</div>
+</section>
 
-<!-- QUESTION PAPERS -->
-<div class="section">
+<section class="section">
 <h2>Question Paper Management</h2>
 <div class="form-grid">
     <div class="form-group"><label>Paper Code</label><input id="paperCode" placeholder="Example: HS216-01"></div>
@@ -165,14 +157,13 @@ tr:hover td{background:#f8fbff}
 </div>
 <div class="table-wrapper">
 <table>
-<thead><tr><th>Paper Code</th><th>Subject</th><th>Title</th><th>Total Marks</th><th>Published</th><th>Exam Start</th><th>Exam End</th><th>Uploaded</th><th>Actions</th></tr></thead>
+<thead><tr><th>Paper Code</th><th>Subject</th><th>Title</th><th>Total Marks</th><th>Published</th><th>Exam Start</th><th>Exam End</th><th>Actions</th></tr></thead>
 <tbody id="paperTableBody"></tbody>
 </table>
 </div>
-</div>
+</section>
 
-<!-- SUBMISSIONS -->
-<div class="section">
+<section class="section">
 <h2>Student Submissions</h2>
 <div class="table-wrapper">
 <table>
@@ -180,10 +171,9 @@ tr:hover td{background:#f8fbff}
 <tbody id="submissionTableBody"></tbody>
 </table>
 </div>
-</div>
+</section>
 
-<!-- RESULTS -->
-<div class="section">
+<section class="section">
 <h2>Result Management</h2>
 <div class="result-form">
 <div class="form-grid">
@@ -191,13 +181,13 @@ tr:hover td{background:#f8fbff}
     <div class="form-group">
         <label>Question Paper</label>
         <select id="resultPaper" onchange="loadSelectedResultPaper()"><option value="">Select Question Paper</option></select>
-        <div id="resultDeclaredNote" class="result-declared-note"></div>
+        <div id="resultDeclaredNote" class="small-text"></div>
     </div>
     <div class="form-group"><label>Subject</label><input id="resultSubject" readonly placeholder="Auto linked from submission"></div>
     <div class="form-group"><label>Marks Obtained</label><input type="number" id="resultMarks" min="0" placeholder="Enter marks"></div>
     <div class="form-group"><label>Total Marks</label><input type="number" id="resultTotal" min="1" placeholder="Total marks"></div>
     <div class="form-group"><label>Percentage</label><input id="resultPercentage" readonly placeholder="Auto calculated"></div>
-    <div class="form-group"><label>Result</label><input id="resultStatus" readonly placeholder="Auto calculated at 33%"></div>
+    <div class="form-group"><label>Result</label><input id="resultStatus" readonly placeholder="Auto calculated"></div>
     <div class="form-group full"><label>Remarks</label><textarea id="resultRemarks" rows="3" placeholder="Enter remarks"></textarea></div>
 </div>
 <br>
@@ -205,26 +195,26 @@ tr:hover td{background:#f8fbff}
 </div>
 <div class="table-wrapper">
 <table>
-<thead><tr><th>Student</th><th>Subject</th><th>Paper</th><th>Marks</th><th>Total</th><th>Percentage</th><th>Result</th><th>Remarks</th><th>Submission</th></tr></thead>
+<thead><tr><th>Student</th><th>Subject</th><th>Paper</th><th>Marks</th><th>Total</th><th>Percentage</th><th>Result</th><th>Remarks</th></tr></thead>
 <tbody id="resultTableBody"></tbody>
 </table>
 </div>
-</div>
+</section>
+
 </div>
 
-<!-- PHOTO VIEWER -->
 <div id="photoModal" class="photo-modal" onclick="handlePhotoModalClick(event)">
 <div class="photo-modal-content">
     <div class="photo-modal-header">
         <div id="photoModalTitle">Student Answer Sheet</div>
-        <button class="photo-close" onclick="closePhotoModal()">✕ Close</button>
+        <button class="photo-close" onclick="closePhotoModal()">Close</button>
     </div>
     <div class="photo-modal-body"><img id="photoModalImage" src="" alt="Student Answer Sheet"></div>
     <div class="photo-modal-footer">
-        <button id="photoPrevButton" class="btn-secondary photo-nav" onclick="previousPhoto()">◀ Previous</button>
+        <button id="photoPrevButton" class="btn-secondary photo-nav" onclick="previousPhoto()">Previous</button>
         <div id="photoCounter" class="photo-counter">1 / 1</div>
-        <button id="photoNextButton" class="btn-primary photo-nav" onclick="nextPhoto()">Next ▶</button>
-        <button class="photo-all-button photo-nav" onclick="openCurrentPhotoInNewTab()">Open in New Tab</button>
+        <button id="photoNextButton" class="btn-primary photo-nav" onclick="nextPhoto()">Next</button>
+        <button class="btn-secondary photo-nav" onclick="openCurrentPhotoInNewTab()">Open in New Tab</button>
     </div>
 </div>
 </div>
@@ -232,7 +222,6 @@ tr:hover td{background:#f8fbff}
 <script>
 "use strict";
 
-/* API CONFIGURATION */
 const API_URL = "https://script.google.com/macros/s/AKfycbz2ib09QGkE4kCDOyKuGxDpvPBdKlGcBZ7atNH09Lhmm4M7GbyEnxrxNalpx9sLtOOq/exec";
 
 let students = [];
@@ -241,43 +230,33 @@ let assignments = [];
 let papers = [];
 let submissions = [];
 let results = [];
-
 let currentPhotoUrls = [];
 let currentPhotoIndex = 0;
 
-/* AUTHENTICATION AND API */
 async function api(action, data = {}) {
-    const token =
-        localStorage.getItem("examPortalToken") ||
-        sessionStorage.getItem("examPortalToken");
+    const token = localStorage.getItem("examPortalToken") ||
+                  sessionStorage.getItem("examPortalToken");
 
     if (!token) {
         window.location.href = "index.html";
         throw new Error("Admin session expired. Please login again.");
     }
 
-    const payload = {...data, action, token};
-
     const response = await fetch(API_URL, {
         method: "POST",
         headers: {"Content-Type": "text/plain;charset=utf-8"},
-        body: JSON.stringify(payload)
+        body: JSON.stringify({...data, action, token})
     });
 
     const text = await response.text();
-    console.log("API:", action, text);
 
-    if (!response.ok) {
-        throw new Error("Server error: " + response.status);
-    }
-
-    if (!text) throw new Error("Empty server response.");
+    if (!response.ok) throw new Error("Server error: " + response.status);
 
     let result;
     try {
         result = JSON.parse(text);
-    } catch (error) {
-        throw new Error("Invalid response from server.");
+    } catch (e) {
+        throw new Error("Invalid server response: " + text.slice(0,200));
     }
 
     if (result.success === false) {
@@ -287,27 +266,57 @@ async function api(action, data = {}) {
     return result;
 }
 
-/* MESSAGE */
-function showMessage(message, type = "success") {
+function showMessage(message, type="success") {
     const box = document.getElementById("message");
     box.textContent = message;
     box.className = "message " + type;
     box.style.display = "block";
-
     clearTimeout(window.messageTimer);
-    window.messageTimer = setTimeout(() => {
-        box.style.display = "none";
-    }, 5000);
+    window.messageTimer = setTimeout(() => box.style.display="none", 5000);
 }
 
-/* INITIAL LOAD */
-window.addEventListener("load", refreshData);
+function value(obj, keys) {
+    for (const key of keys) {
+        if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") return obj[key];
+    }
+    return "";
+}
+
+function escapeHtml(v) {
+    if (v === null || v === undefined) return "";
+    return String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+
+function getStudentId(s){return value(s,["studentId","StudentID","Student ID","StudentId","id"])}
+function getStudentName(s){return value(s,["studentName","StudentName","Student Name","name"])}
+function getSubjectId(s){return value(s,["subjectId","SubjectID","Subject ID","SubjectId","id"])}
+function getSubjectName(s){return value(s,["subjectName","SubjectName","Subject Name","name"])}
+function getSubjectCode(s){return value(s,["subjectCode","SubjectCode","Subject Code","code"])}
+function getPaperId(p){return value(p,["paperId","PaperID","Paper ID","PaperId","id"])}
+function getPaperSubjectId(p){return value(p,["subjectId","SubjectID","Subject ID","SubjectId"])}
+function getPaperCode(p){return value(p,["paperCode","PaperCode","Paper Code"])}
+function getPaperTitle(p){return value(p,["paperTitle","PaperTitle","Paper Title","title"])}
+function getPaperTotalMarks(p){return value(p,["totalMarks","TotalMarks","Total Marks"])}
+
+function formatDate(v) {
+    if(!v)return "";
+    const d=new Date(v);
+    return isNaN(d.getTime())?v:d.toLocaleString("en-IN");
+}
+
+function getFileUrl(paper) {
+    const direct = value(paper,["fileUrl","File URL","FileUrl","url","URL"]);
+    if(direct)return direct;
+    const id = value(paper,["fileId","FileID","File ID","FileId"]);
+    return id ? "https://drive.google.com/file/d/"+encodeURIComponent(id)+"/view" : "";
+}
 
 async function refreshData() {
     try {
-        showMessage("Loading data...", "info");
+        showMessage("Loading portal data...","info");
 
-        const data = await Promise.all([
+        const responses = await Promise.all([
             api("getStudents"),
             api("getSubjects"),
             api("getAssignments"),
@@ -316,26 +325,26 @@ async function refreshData() {
             api("getResults")
         ]);
 
-        students = data[0].students || data[0].records || [];
-        subjects = data[1].subjects || data[1].records || [];
-        assignments = data[2].assignments || data[2].records || [];
-        papers = data[3].papers || data[3].records || [];
-        submissions = data[4].submissions || data[4].records || [];
-        results = data[5].results || data[5].records || [];
+        students = responses[0].students || responses[0].records || [];
+        subjects = responses[1].subjects || responses[1].records || [];
+        assignments = responses[2].assignments || responses[2].records || [];
+        papers = responses[3].papers || responses[3].records || [];
+        submissions = responses[4].submissions || responses[4].records || [];
+        results = responses[5].results || responses[5].records || [];
 
         renderAll();
-        showMessage("Data loaded successfully.", "success");
-    } catch (error) {
-        console.error(error);
-        showMessage(error.message, "error");
+        showMessage("Portal data loaded successfully.","success");
+    } catch(e) {
+        console.error(e);
+        showMessage(e.message,"error");
     }
 }
 
 function renderAll() {
-    document.getElementById("studentCount").textContent = students.length;
-    document.getElementById("subjectCount").textContent = subjects.length;
-    document.getElementById("paperCount").textContent = papers.length;
-    document.getElementById("submissionCount").textContent = submissions.length;
+    document.getElementById("studentCount").textContent=students.length;
+    document.getElementById("subjectCount").textContent=subjects.length;
+    document.getElementById("paperCount").textContent=papers.length;
+    document.getElementById("submissionCount").textContent=submissions.length;
 
     renderStudents();
     renderSubjects();
@@ -346,613 +355,256 @@ function renderAll() {
     renderResults();
 }
 
-function value(obj, keys) {
-    for (const key of keys) {
-        if (obj && obj[key] !== undefined && obj[key] !== null && obj[key] !== "") {
-            return obj[key];
-        }
-    }
-    return "";
-}
-
-function escapeHtml(value) {
-    if (value === null || value === undefined) return "";
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-function escapeAttr(value) {
-    return escapeHtml(value);
-}
-
-function getStudentId(s) {
-    return value(s, ["studentId", "StudentID", "Student ID", "StudentId", "id", "ID"]);
-}
-function getStudentName(s) {
-    return value(s, ["studentName", "StudentName", "Student Name", "name", "Name"]);
-}
-function getSubjectId(s) {
-    return value(s, ["subjectId", "SubjectID", "Subject ID", "SubjectId", "id", "ID"]);
-}
-function getSubjectName(s) {
-    return value(s, ["subjectName", "SubjectName", "Subject Name", "name", "Name"]);
-}
-function getSubjectCode(s) {
-    return value(s, ["subjectCode", "SubjectCode", "Subject Code", "code", "Code"]);
-}
-function getPaperId(p) {
-    return value(p, ["paperId", "PaperID", "Paper ID", "PaperId", "id", "ID"]);
-}
-function getPaperSubjectId(p) {
-    return value(p, ["subjectId", "SubjectID", "Subject ID", "SubjectId"]);
-}
-function getPaperCode(p) {
-    return value(p, ["paperCode", "PaperCode", "Paper Code"]);
-}
-function getPaperTitle(p) {
-    return value(p, ["paperTitle", "PaperTitle", "Paper Title", "title", "Title"]);
-}
-function getPaperTotalMarks(p) {
-    return value(p, ["totalMarks", "TotalMarks", "Total Marks"]);
-}
-
-/* DRIVE FILE URL */
-function getFileUrl(paper) {
-    const directUrl = value(paper, ["fileUrl", "File URL", "FileUrl", "url", "URL"]);
-    if (directUrl) return directUrl;
-
-    const fileId = value(paper, ["fileId", "FileID", "File ID", "FileId"]);
-    if (fileId) {
-        return "https://drive.google.com/file/d/" +
-            encodeURIComponent(fileId) + "/view";
-    }
-    return "";
-}
-
-/* SUBMISSION HELPERS */
-function getSubmissionStudentId(item) {
-    return value(item, ["studentId", "StudentID", "Student ID", "StudentId"]);
-}
-function getSubmissionPaperId(item) {
-    return value(item, ["paperId", "PaperID", "Paper ID", "PaperId"]);
-}
-function getSubmissionSubjectId(item) {
-    return value(item, ["subjectId", "SubjectID", "Subject ID", "SubjectId"]);
-}
-function getSubmissionSubjectName(item) {
-    return value(item, ["subjectName", "SubjectName", "Subject Name"]);
-}
-
-function getSubmissionPhotoUrls(item) {
-    if (Array.isArray(item.files)) {
-        return item.files.map(file => file.url).filter(Boolean);
-    }
-
-    let photos = value(item, [
-        "photoUrls", "Photo URLs", "PhotoUrls", "photoUrl",
-        "Photo URL", "PhotoUrl", "photos", "Photos", "photo", "Photo"
-    ]);
-
-    if (!photos) return [];
-
-    if (Array.isArray(photos)) {
-        return photos.map(photo =>
-            typeof photo === "string" ? photo : photo.url
-        ).filter(Boolean);
-    }
-
-    return String(photos)
-        .split(/\r?\n|,|\s*\|\s*/)
-        .map(url => url.trim())
-        .filter(Boolean);
-}
-
-function findSubmission(studentId, paperId) {
-    return submissions.find(item =>
-        String(getSubmissionStudentId(item)) === String(studentId) &&
-        String(getSubmissionPaperId(item)) === String(paperId)
-    );
-}
-
-function hasDeclaredResult(studentId, paperId) {
-    return results.some(item =>
-        String(value(item, ["studentId", "StudentID", "Student ID", "StudentId"])) === String(studentId) &&
-        String(value(item, ["paperId", "PaperID", "Paper ID", "PaperId"])) === String(paperId)
-    );
-}
-
-function formatDateTime(dateValue) {
-    if (!dateValue) return "";
-    const date = new Date(dateValue);
-    if (isNaN(date.getTime())) return dateValue;
-    return date.toLocaleString("en-IN", {dateStyle:"short", timeStyle:"short"});
-}
-
-/* STUDENTS */
 function renderStudents() {
-    const body = document.getElementById("studentTableBody");
-
-    if (!students.length) {
-        body.innerHTML = '<tr><td colspan="4" class="empty">No students found.</td></tr>';
-        return;
-    }
-
-    body.innerHTML = students.map((student, index) => {
-        const id = getStudentId(student);
-        const name = getStudentName(student);
-
-        return `<tr>
-            <td>${index + 1}</td>
-            <td>${escapeHtml(id)}</td>
-            <td>${escapeHtml(name)}</td>
-            <td><button class="btn-danger" onclick="deleteStudent('${escapeAttr(id)}')">Delete</button></td>
-        </tr>`;
-    }).join("");
+    const body=document.getElementById("studentTableBody");
+    if(!students.length){body.innerHTML='<tr><td colspan="4" class="empty">No students found.</td></tr>';return;}
+    body.innerHTML=students.map((s,i)=>`
+        <tr><td>${i+1}</td><td>${escapeHtml(getStudentId(s))}</td>
+        <td>${escapeHtml(getStudentName(s))}</td>
+        <td><button class="btn-danger" onclick="deleteStudent('${escapeHtml(getStudentId(s))}')">Delete</button></td></tr>
+    `).join("");
 }
 
 async function createStudent() {
-    const studentId = document.getElementById("studentId").value.trim();
-    const studentName = document.getElementById("studentName").value.trim();
-    const password = document.getElementById("studentPassword").value.trim();
-
-    if (!studentId || !studentName || !password) {
-        showMessage("Please fill Student ID, Name and Password.", "error");
-        return;
-    }
-
+    const studentId=document.getElementById("studentId").value.trim();
+    const studentName=document.getElementById("studentName").value.trim();
+    const password=document.getElementById("studentPassword").value.trim();
+    if(!studentId||!studentName||!password){showMessage("Please complete all student fields.","error");return;}
     try {
-        await api("createStudent", {studentId, studentName, password});
-
-        document.getElementById("studentId").value = "";
-        document.getElementById("studentName").value = "";
-        document.getElementById("studentPassword").value = "";
-
-        showMessage("Student created successfully.");
+        await api("createStudent",{studentId,studentName,password});
+        document.getElementById("studentId").value="";
+        document.getElementById("studentName").value="";
+        document.getElementById("studentPassword").value="";
         await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+        showMessage("Student created successfully.");
+    }catch(e){showMessage(e.message,"error");}
 }
 
 async function deleteStudent(studentId) {
-    if (!confirm("Delete this student?")) return;
-
-    try {
-        await api("deleteStudent", {studentId});
-        showMessage("Student deleted successfully.");
-        await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+    if(!confirm("Delete this student?"))return;
+    try{await api("deleteStudent",{studentId});await refreshData();showMessage("Student deleted.");}
+    catch(e){showMessage(e.message,"error");}
 }
 
 /* SUBJECTS */
 function renderSubjects() {
-    const body = document.getElementById("subjectTableBody");
-
-    if (!subjects.length) {
-        body.innerHTML = '<tr><td colspan="4" class="empty">No subjects found.</td></tr>';
-        return;
-    }
-
-    body.innerHTML = subjects.map((subject, index) => `
-        <tr>
-            <td>${index + 1}</td>
-            <td>${escapeHtml(getSubjectId(subject))}</td>
-            <td>${escapeHtml(getSubjectName(subject))}</td>
-            <td>${escapeHtml(getSubjectCode(subject))}</td>
-        </tr>
+    const body=document.getElementById("subjectTableBody");
+    if(!subjects.length){body.innerHTML='<tr><td colspan="4" class="empty">No subjects found.</td></tr>';return;}
+    body.innerHTML=subjects.map((s,i)=>`
+        <tr><td>${i+1}</td><td>${escapeHtml(getSubjectId(s))}</td>
+        <td>${escapeHtml(getSubjectName(s))}</td><td>${escapeHtml(getSubjectCode(s))}</td></tr>
     `).join("");
 }
 
 async function createSubject() {
-    const subjectName = document.getElementById("subjectName").value.trim();
-    const subjectCode = document.getElementById("subjectCode").value.trim();
+    const subjectName=document.getElementById("subjectName").value.trim();
+    const subjectCode=document.getElementById("subjectCode").value.trim();
 
-    if (!subjectName || !subjectCode) {
-        showMessage("Please enter subject name and code.", "error");
+    if(!subjectName||!subjectCode){
+        showMessage("Please enter subject name and subject code.","error");
         return;
     }
 
     try {
-        await api("createSubject", {subjectName, subjectCode});
-        document.getElementById("subjectName").value = "";
-        document.getElementById("subjectCode").value = "";
-        showMessage("Subject added successfully.");
+        const response=await api("createSubject",{subjectName,subjectCode});
+        document.getElementById("subjectName").value="";
+        document.getElementById("subjectCode").value="";
         await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
+        showMessage(response.message||"Subject added successfully.");
+    }catch(e){
+        showMessage(e.message,"error");
     }
 }
 
-/* DROPDOWNS */
 function populateStudentDropdowns() {
-    const assignmentSelect = document.getElementById("assignmentStudent");
-    const resultSelect = document.getElementById("resultStudent");
+    const options=students.map(s=>`<option value="${escapeHtml(getStudentId(s))}">${escapeHtml(getStudentId(s))} - ${escapeHtml(getStudentName(s))}</option>`).join("");
+    const a=document.getElementById("assignmentStudent");
+    const r=document.getElementById("resultStudent");
+    const av=a.value,rv=r.value;
+    a.innerHTML='<option value="">Select Student</option>'+options;
+    r.innerHTML='<option value="">Select Student</option>'+options;
+    if(av)a.value=av;
+    if(rv){r.value=rv;loadResultPapersForStudent();}
+}
 
-    const currentAssignment = assignmentSelect.value;
-    const currentResult = resultSelect.value;
-
-    const options = students.map(student => {
-        const id = getStudentId(student);
-        const name = getStudentName(student);
-        return `<option value="${escapeAttr(id)}">${escapeHtml(id)} - ${escapeHtml(name)}</option>`;
-    }).join("");
-
-    assignmentSelect.innerHTML = '<option value="">Select Student</option>' + options;
-    resultSelect.innerHTML = '<option value="">Select Student</option>' + options;
-
-    if (currentAssignment) assignmentSelect.value = currentAssignment;
-    if (currentResult) {
-        resultSelect.value = currentResult;
-        loadResultPapersForStudent();
-    }
+function populatePaperSubject() {
+    const select=document.getElementById("paperSubject");
+    const current=select.value;
+    select.innerHTML='<option value="">Select Subject</option>'+subjects.map(s=>
+        `<option value="${escapeHtml(getSubjectId(s))}">${escapeHtml(getSubjectName(s))} (${escapeHtml(getSubjectCode(s))})</option>`
+    ).join("");
+    if(current)select.value=current;
 }
 
 /* ASSIGNMENTS */
 function getAssignedSubjects(studentId) {
-    return assignments.filter(item =>
-        String(value(item, ["studentId", "StudentID", "Student ID", "StudentId"])) === String(studentId)
-    ).map(item =>
-        value(item, ["subjectId", "SubjectID", "Subject ID", "SubjectId"])
-    );
+    return assignments.filter(a=>String(value(a,["studentId","StudentID","Student ID"]))===String(studentId))
+        .map(a=>String(value(a,["subjectId","SubjectID","Subject ID"])));
 }
 
 function loadStudentAssignments() {
-    const studentId = document.getElementById("assignmentStudent").value;
-    const container = document.getElementById("assignmentSubjects");
+    const studentId=document.getElementById("assignmentStudent").value;
+    const box=document.getElementById("assignmentSubjects");
+    if(!studentId){box.innerHTML='<div class="empty">Select a student first.</div>';updateSelectedCount();return;}
 
-    if (!studentId) {
-        container.innerHTML = '<div class="empty">Select a student first.</div>';
-        updateSelectedCount();
-        return;
-    }
-
-    const assigned = getAssignedSubjects(studentId);
-
-    if (!subjects.length) {
-        container.innerHTML = '<div class="empty">No subjects available.</div>';
-        return;
-    }
-
-    container.innerHTML = subjects.map(subject => {
-        const subjectId = getSubjectId(subject);
-        const checked = assigned.some(id => String(id) === String(subjectId));
-        const code = getSubjectCode(subject);
-
-        return `<label class="checkbox-item">
-            <input type="checkbox" class="assignment-checkbox"
-                value="${escapeAttr(subjectId)}"
-                ${checked ? "checked" : ""}
-                onchange="limitAssignments()">
-            <span>${escapeHtml(getSubjectName(subject))}${code ? " (" + escapeHtml(code) + ")" : ""}</span>
-        </label>`;
-    }).join("");
-
+    const assigned=getAssignedSubjects(studentId);
+    box.innerHTML=subjects.map(s=>{
+        const id=String(getSubjectId(s));
+        return `<label class="checkbox-item"><input type="checkbox" class="assignment-checkbox" value="${escapeHtml(id)}" ${assigned.includes(id)?"checked":""} onchange="limitAssignments()"><span>${escapeHtml(getSubjectName(s))} (${escapeHtml(getSubjectCode(s))})</span></label>`;
+    }).join("")||'<div class="empty">No subjects available.</div>';
     updateSelectedCount();
 }
 
 function limitAssignments() {
-    const boxes = [...document.querySelectorAll(".assignment-checkbox")];
-    const selected = boxes.filter(box => box.checked);
-
-    if (selected.length > 10) {
-        selected[selected.length - 1].checked = false;
-        showMessage("Maximum 10 subjects can be assigned to one student.", "error");
-    }
-
+    const selected=[...document.querySelectorAll(".assignment-checkbox:checked")];
+    if(selected.length>10){selected[selected.length-1].checked=false;showMessage("Maximum 10 subjects allowed.","error");}
     updateSelectedCount();
 }
 
 function updateSelectedCount() {
-    const count = [...document.querySelectorAll(".assignment-checkbox")].filter(box => box.checked).length;
-    document.getElementById("selectedSubjectCount").textContent = `Selected: ${count} / 10`;
+    const count=document.querySelectorAll(".assignment-checkbox:checked").length;
+    document.getElementById("selectedSubjectCount").textContent=`Selected: ${count} / 10`;
 }
 
 async function saveAssignments() {
-    const studentId = document.getElementById("assignmentStudent").value;
-
-    if (!studentId) {
-        showMessage("Please select a student.", "error");
-        return;
-    }
-
-    const selected = [...document.querySelectorAll(".assignment-checkbox")]
-        .filter(box => box.checked)
-        .map(box => box.value);
-
-    if (selected.length > 10) {
-        showMessage("Maximum 10 subjects can be assigned.", "error");
-        return;
-    }
-
+    const studentId=document.getElementById("assignmentStudent").value;
+    if(!studentId){showMessage("Select a student first.","error");return;}
+    const selected=[...document.querySelectorAll(".assignment-checkbox:checked")].map(x=>x.value);
+    const current=getAssignedSubjects(studentId);
     try {
-        const current = getAssignedSubjects(studentId);
-
-        for (const subjectId of current) {
-            if (!selected.includes(String(subjectId))) {
-                await api("removeAssignment", {studentId, subjectId});
-            }
-        }
-
-        for (const subjectId of selected) {
-            if (!current.map(String).includes(String(subjectId))) {
-                await api("assignSubject", {studentId, subjectId});
-            }
-        }
-
-        showMessage("Subject assignments saved successfully.");
+        for(const id of current)if(!selected.includes(id))await api("removeAssignment",{studentId,subjectId:id});
+        for(const id of selected)if(!current.includes(id))await api("assignSubject",{studentId,subjectId:id});
         await refreshData();
         loadStudentAssignments();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+        showMessage("Assignments saved successfully.");
+    }catch(e){showMessage(e.message,"error");}
 }
 
-/* PAPER SUBJECT DROPDOWN */
-function populatePaperSubject() {
-    const select = document.getElementById("paperSubject");
-    const current = select.value;
-
-    select.innerHTML = '<option value="">Select Subject</option>' +
-        subjects.map(subject => {
-            const id = getSubjectId(subject);
-            const code = getSubjectCode(subject);
-            return `<option value="${escapeAttr(id)}">${escapeHtml(getSubjectName(subject))}${code ? " (" + escapeHtml(code) + ")" : ""}</option>`;
-        }).join("");
-
-    if (current) select.value = current;
-}
-
-/* PAPER STATUS */
-function normalizePaperStatus(paper) {
-    const raw = value(paper, ["published", "Published", "status", "Status"]);
-    const text = String(raw).trim().toLowerCase();
-
-    if (["yes","true","publish","published"].includes(text)) return "Published";
-    if (["no","false","unpublish","unpublished"].includes(text)) return "Unpublished";
-    if (text === "draft") return "Draft";
-    return "Draft";
-}
-
-/* PAPERS */
+/* QUESTION PAPERS */
 function renderPapers() {
-    const body = document.getElementById("paperTableBody");
+    const body=document.getElementById("paperTableBody");
+    if(!papers.length){body.innerHTML='<tr><td colspan="8" class="empty">No papers found.</td></tr>';return;}
 
-    if (!papers.length) {
-        body.innerHTML = '<tr><td colspan="9" class="empty">No question papers found.</td></tr>';
-        return;
-    }
-
-    body.innerHTML = papers.map(paper => {
-        const id = getPaperId(paper);
-        const subjectId = getPaperSubjectId(paper);
-        const subject = subjects.find(s => String(getSubjectId(s)) === String(subjectId));
-        const subjectName = subject ? getSubjectName(subject) : subjectId;
-        const status = normalizePaperStatus(paper);
-
-        const badgeClass = status === "Published" ? "badge-published" :
-            status === "Unpublished" ? "badge-unpublished" : "badge-draft";
-
-        const examStart = value(paper, ["examStart","ExamStart","Exam Start"]);
-        const examEnd = value(paper, ["examEnd","ExamEnd","Exam End"]);
-        const uploaded = value(paper, ["createdAt","CreatedAt","Created At","uploaded","Uploaded"]);
+    body.innerHTML=papers.map(p=>{
+        const sid=getPaperSubjectId(p);
+        const subject=subjects.find(s=>String(getSubjectId(s))===String(sid));
+        const status=String(value(p,["status","Status","published","Published"])).toLowerCase();
+        const published=["published","yes","true"].includes(status);
+        const id=getPaperId(p);
 
         return `<tr>
-            <td>${escapeHtml(getPaperCode(paper))}</td>
-            <td>${escapeHtml(subjectName)}</td>
-            <td>${escapeHtml(getPaperTitle(paper))}</td>
-            <td>${escapeHtml(getPaperTotalMarks(paper))}</td>
-            <td><span class="badge ${badgeClass}">${status}</span></td>
-            <td>${escapeHtml(formatDateTime(examStart))}</td>
-            <td>${escapeHtml(formatDateTime(examEnd))}</td>
-            <td>${escapeHtml(formatDateTime(uploaded))}</td>
+            <td>${escapeHtml(getPaperCode(p))}</td>
+            <td>${escapeHtml(subject?getSubjectName(subject):sid)}</td>
+            <td>${escapeHtml(getPaperTitle(p))}</td>
+            <td>${escapeHtml(getPaperTotalMarks(p))}</td>
+            <td><span class="badge ${published?"badge-published":"badge-unpublished"}">${published?"Published":"Unpublished"}</span></td>
+            <td>${escapeHtml(formatDate(value(p,["examStart","ExamStart","Exam Start"])))}</td>
+            <td>${escapeHtml(formatDate(value(p,["examEnd","ExamEnd","Exam End"])))}</td>
             <td><div class="actions">
-                <button class="btn-light" onclick="openPaper('${escapeAttr(id)}')">Open</button>
-                ${status === "Published"
-                    ? `<button class="btn-warning" onclick="unpublishPaper('${escapeAttr(id)}')">Unpublish</button>`
-                    : `<button class="btn-success" onclick="publishPaper('${escapeAttr(id)}')">Publish</button>`}
-                <button class="btn-danger" onclick="deletePaper('${escapeAttr(id)}')">Delete</button>
+                <button class="btn-light" onclick="openPaper('${escapeHtml(id)}')">Open</button>
+                <button class="${published?"btn-warning":"btn-success"}" onclick="togglePaper('${escapeHtml(id)}',${published})">${published?"Unpublish":"Publish"}</button>
+                <button class="btn-danger" onclick="deletePaper('${escapeHtml(id)}')">Delete</button>
             </div></td>
         </tr>`;
     }).join("");
 }
 
-function openPaper(paperId) {
-    const paper = papers.find(p => String(getPaperId(p)) === String(paperId));
-
-    if (!paper) {
-        showMessage("Question paper not found.", "error");
-        return;
-    }
-
-    const url = getFileUrl(paper);
-
-    if (!url) {
-        showMessage("PDF file URL is not available.", "error");
-        return;
-    }
-
-    window.open(url, "_blank");
+function openPaper(id) {
+    const p=papers.find(x=>String(getPaperId(x))===String(id));
+    const url=p&&getFileUrl(p);
+    if(!url){showMessage("Paper file URL is missing.","error");return;}
+    window.open(url,"_blank");
 }
 
-async function publishPaper(paperId) {
-    if (!confirm("Publish this question paper?")) return;
-
+async function togglePaper(paperId,published) {
+    if(!confirm(published?"Unpublish this paper?":"Publish this paper?"))return;
     try {
-        await api("publishPaper", {paperId, published:"Yes"});
-        showMessage("Question paper published successfully.");
+        await api("publishPaper",{paperId,published:published?"No":"Yes"});
         await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
-}
-
-async function unpublishPaper(paperId) {
-    if (!confirm("Unpublish this question paper?")) return;
-
-    try {
-        await api("publishPaper", {paperId, published:"No"});
-        showMessage("Question paper unpublished successfully.");
-        await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+        showMessage("Paper status updated.");
+    }catch(e){showMessage(e.message,"error");}
 }
 
 async function deletePaper(paperId) {
-    if (!confirm("Delete this question paper?\n\nThis action cannot be undone.")) return;
-
-    try {
-        await api("deletePaper", {paperId});
-        showMessage("Question paper deleted successfully.");
-        await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+    if(!confirm("Delete this question paper?"))return;
+    try{await api("deletePaper",{paperId});await refreshData();showMessage("Paper deleted.");}
+    catch(e){showMessage(e.message,"error");}
 }
 
-/* FILE TO BASE64 */
 function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(",")[1]);
-        reader.onerror = reject;
+    return new Promise((resolve,reject)=>{
+        const reader=new FileReader();
+        reader.onload=()=>resolve(reader.result.split(",")[1]);
+        reader.onerror=reject;
         reader.readAsDataURL(file);
     });
 }
 
-/* UPLOAD PAPER */
 async function uploadPaper() {
-    const button = document.getElementById("uploadPaperButton");
+    const button=document.getElementById("uploadPaperButton");
+    const paperCode=document.getElementById("paperCode").value.trim();
+    const subjectId=document.getElementById("paperSubject").value;
+    const paperTitle=document.getElementById("paperTitle").value.trim();
+    const totalMarks=document.getElementById("totalMarks").value;
+    const examStart=document.getElementById("examStart").value;
+    const examEnd=document.getElementById("examEnd").value;
+    const file=document.getElementById("paperFile").files[0];
 
-    const paperCode = document.getElementById("paperCode").value.trim();
-    const subjectId = document.getElementById("paperSubject").value;
-    const paperTitle = document.getElementById("paperTitle").value.trim();
-    const totalMarks = document.getElementById("totalMarks").value;
-    const examStart = document.getElementById("examStart").value;
-    const examEnd = document.getElementById("examEnd").value;
-    const fileInput = document.getElementById("paperFile");
-
-    if (!subjectId || !paperTitle || !totalMarks || !examStart || !examEnd || !fileInput.files.length) {
-        showMessage("Please fill all required question paper details.", "error");
-        return;
+    if(!subjectId||!paperTitle||!totalMarks||!examStart||!examEnd||!file){
+        showMessage("Complete all paper details and select a PDF.","error");return;
     }
-
-    if (Number(totalMarks) <= 0) {
-        showMessage("Total marks must be greater than zero.", "error");
-        return;
+    if(Number(totalMarks)<=0||new Date(examEnd)<=new Date(examStart)){
+        showMessage("Check total marks and exam dates.","error");return;
     }
-
-    if (new Date(examEnd) <= new Date(examStart)) {
-        showMessage("Exam End must be after Exam Start.", "error");
-        return;
-    }
-
-    const file = fileInput.files[0];
-
-    if (!file.name.toLowerCase().endsWith(".pdf") || file.size > 5 * 1024 * 1024) {
-        showMessage("Please select a PDF file up to 5 MB.", "error");
-        return;
+    if(!file.name.toLowerCase().endsWith(".pdf")||file.size>5*1024*1024){
+        showMessage("Select a PDF file up to 5 MB.","error");return;
     }
 
     try {
-        button.disabled = true;
-        button.textContent = "Uploading...";
-        showMessage("Uploading question paper...", "info");
-
-        const base64 = await fileToBase64(file);
-
-        await api("uploadPaper", {
-            paperCode,
-            subjectId,
-            paperTitle,
-            totalMarks,
-            examStart,
-            examEnd,
-            fileName:file.name,
-            fileBase64:base64,
-            mimeType:"application/pdf"
-        });
-
-        showMessage("Question paper uploaded successfully.");
-
-        ["paperCode","paperTitle","totalMarks","examStart","examEnd"].forEach(id => {
-            document.getElementById(id).value = "";
-        });
-
-        document.getElementById("paperSubject").value = "";
-        fileInput.value = "";
-
+        button.disabled=true;button.textContent="Uploading...";
+        const fileBase64=await fileToBase64(file);
+        await api("uploadPaper",{paperCode,subjectId,paperTitle,totalMarks,examStart,examEnd,fileName:file.name,fileBase64,mimeType:"application/pdf"});
+        ["paperCode","paperTitle","totalMarks","examStart","examEnd"].forEach(id=>document.getElementById(id).value="");
+        document.getElementById("paperSubject").value="";
+        document.getElementById("paperFile").value="";
         await refreshData();
-    } catch (error) {
-        console.error("Upload Paper Error:", error);
-        showMessage(error.message, "error");
-    } finally {
-        button.disabled = false;
-        button.textContent = "Upload Question Paper";
-    }
+        showMessage("Question paper uploaded.");
+    }catch(e){showMessage(e.message,"error");}
+    finally{button.disabled=false;button.textContent="Upload Question Paper";}
 }
 
 /* SUBMISSIONS */
+function getSubmissionPhotos(item) {
+    if(Array.isArray(item.files))return item.files.map(f=>f.url).filter(Boolean);
+    const photos=value(item,["photoUrls","PhotoUrls","photos","Photos","photo","Photo"]);
+    if(Array.isArray(photos))return photos.map(x=>typeof x==="string"?x:x.url).filter(Boolean);
+    if(!photos)return [];
+    return String(photos).split(/\r?\n|,|\s*\|\s*/).filter(Boolean);
+}
+
 function renderSubmissions() {
-    const body = document.getElementById("submissionTableBody");
+    const body=document.getElementById("submissionTableBody");
+    if(!submissions.length){body.innerHTML='<tr><td colspan="8" class="empty">No submissions found.</td></tr>';return;}
 
-    if (!submissions.length) {
-        body.innerHTML = '<tr><td colspan="8" class="empty">No submissions found.</td></tr>';
-        return;
-    }
-
-    body.innerHTML = submissions.map(item => {
-        const paperId = getSubmissionPaperId(item);
-        const studentId = getSubmissionStudentId(item);
-
-        const student = students.find(s => String(getStudentId(s)) === String(studentId));
-        const studentName = student ? getStudentName(student) :
-            value(item, ["studentName","StudentName","Student Name"]);
-
-        let subjectName = getSubmissionSubjectName(item);
-
-        if (!subjectName) {
-            const subjectId = getSubmissionSubjectId(item);
-            const subject = subjects.find(s => String(getSubjectId(s)) === String(subjectId));
-            if (subject) subjectName = getSubjectName(subject);
-        }
-
-        if (!subjectName) {
-            const paper = papers.find(p => String(getPaperId(p)) === String(paperId));
-            if (paper) {
-                const subject = subjects.find(s =>
-                    String(getSubjectId(s)) === String(getPaperSubjectId(paper))
-                );
-                if (subject) subjectName = getSubjectName(subject);
-            }
-        }
-
-        const examName = value(item, ["examName","ExamName","Exam Name"]);
-        const submissionType = value(item, ["submissionType","SubmissionType","Submission Type"]);
-        const status = value(item, ["status","Status"]);
-        const photoUrls = getSubmissionPhotoUrls(item);
-
-        const photoButton = photoUrls.length
-            ? `<div class="photo-buttons"><button class="btn-primary" onclick="openPhotoViewer(${JSON.stringify(photoUrls).replace(/'/g,"&#039;")})">View Photos (${photoUrls.length})</button></div>`
+    body.innerHTML=submissions.map(item=>{
+        const sid=value(item,["studentId","StudentID","Student ID"]);
+        const pid=value(item,["paperId","PaperID","Paper ID"]);
+        const student=students.find(s=>String(getStudentId(s))===String(sid));
+        const paper=papers.find(p=>String(getPaperId(p))===String(pid));
+        const subject=paper&&subjects.find(s=>String(getSubjectId(s))===String(getPaperSubjectId(paper)));
+        const photos=getSubmissionPhotos(item);
+        const photoButton=photos.length
+            ? `<button class="btn-primary" onclick="openPhotoViewer(${JSON.stringify(photos).replace(/</g,"\\u003c")})">View Photos (${photos.length})</button>`
             : '<span class="no-photo">No photo</span>';
 
-        const badge = ["completed","submitted"].includes(String(status).toLowerCase())
-            ? "badge-completed" : "badge-pending";
-
         return `<tr>
-            <td>${escapeHtml(paperId)}</td>
-            <td>${escapeHtml(studentName)}</td>
-            <td>${escapeHtml(subjectName)}</td>
-            <td>${escapeHtml(examName)}</td>
-            <td>${escapeHtml(submissionType)}</td>
-            <td><span class="badge ${badge}">${escapeHtml(status)}</span></td>
-            <td>${photoUrls.length}</td>
+            <td>${escapeHtml(pid)}</td>
+            <td>${escapeHtml(student?getStudentName(student):value(item,["studentName","StudentName"]))}</td>
+            <td>${escapeHtml(subject?getSubjectName(subject):"")}</td>
+            <td>${escapeHtml(paper?getPaperTitle(paper):"")}</td>
+            <td>${escapeHtml(value(item,["submissionType","SubmissionType"]))}</td>
+            <td>${escapeHtml(value(item,["status","Status"]))}</td>
+            <td>${photos.length}</td>
             <td>${photoButton}</td>
         </tr>`;
     }).join("");
@@ -960,323 +612,202 @@ function renderSubmissions() {
 
 /* PHOTO VIEWER */
 function openPhotoViewer(urls) {
-    if (!Array.isArray(urls)) urls = [urls];
-
-    currentPhotoUrls = urls.filter(Boolean).map(String);
-
-    if (!currentPhotoUrls.length) {
-        showMessage("No student submission photos found.", "error");
-        return;
-    }
-
-    currentPhotoIndex = 0;
+    currentPhotoUrls=Array.isArray(urls)?urls.filter(Boolean):[urls];
+    if(!currentPhotoUrls.length){showMessage("No photos available.","error");return;}
+    currentPhotoIndex=0;
     updatePhotoViewer();
     document.getElementById("photoModal").classList.add("show");
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow="hidden";
 }
 
 function updatePhotoViewer() {
-    if (!currentPhotoUrls.length) return;
-
-    document.getElementById("photoModalImage").src = currentPhotoUrls[currentPhotoIndex];
-    document.getElementById("photoCounter").textContent =
-        (currentPhotoIndex + 1) + " / " + currentPhotoUrls.length;
-    document.getElementById("photoModalTitle").textContent =
-        "Student Answer Sheet - Photo " + (currentPhotoIndex + 1);
-
-    document.getElementById("photoPrevButton").disabled = currentPhotoUrls.length <= 1;
-    document.getElementById("photoNextButton").disabled = currentPhotoUrls.length <= 1;
+    document.getElementById("photoModalImage").src=currentPhotoUrls[currentPhotoIndex];
+    document.getElementById("photoCounter").textContent=(currentPhotoIndex+1)+" / "+currentPhotoUrls.length;
+    document.getElementById("photoModalTitle").textContent="Student Answer Sheet - Photo "+(currentPhotoIndex+1);
+    document.getElementById("photoPrevButton").disabled=currentPhotoUrls.length<=1;
+    document.getElementById("photoNextButton").disabled=currentPhotoUrls.length<=1;
 }
 
 function previousPhoto() {
-    if (currentPhotoUrls.length <= 1) return;
-    currentPhotoIndex = (currentPhotoIndex - 1 + currentPhotoUrls.length) % currentPhotoUrls.length;
+    if(currentPhotoUrls.length<=1)return;
+    currentPhotoIndex=(currentPhotoIndex-1+currentPhotoUrls.length)%currentPhotoUrls.length;
     updatePhotoViewer();
 }
-
 function nextPhoto() {
-    if (currentPhotoUrls.length <= 1) return;
-    currentPhotoIndex = (currentPhotoIndex + 1) % currentPhotoUrls.length;
+    if(currentPhotoUrls.length<=1)return;
+    currentPhotoIndex=(currentPhotoIndex+1)%currentPhotoUrls.length;
     updatePhotoViewer();
 }
-
 function openCurrentPhotoInNewTab() {
-    if (!currentPhotoUrls.length) return;
-    window.open(currentPhotoUrls[currentPhotoIndex], "_blank");
+    if(currentPhotoUrls.length)window.open(currentPhotoUrls[currentPhotoIndex],"_blank");
 }
-
 function closePhotoModal() {
     document.getElementById("photoModal").classList.remove("show");
-    document.getElementById("photoModalImage").src = "";
-    document.body.style.overflow = "";
-    currentPhotoUrls = [];
-    currentPhotoIndex = 0;
+    document.getElementById("photoModalImage").src="";
+    document.body.style.overflow="";
+    currentPhotoUrls=[];currentPhotoIndex=0;
 }
-
-function handlePhotoModalClick(event) {
-    if (event.target.id === "photoModal") closePhotoModal();
+function handlePhotoModalClick(e) {
+    if(e.target.id==="photoModal")closePhotoModal();
 }
-
-document.addEventListener("keydown", event => {
-    const modal = document.getElementById("photoModal");
-    if (!modal.classList.contains("show")) return;
-
-    if (event.key === "Escape") closePhotoModal();
-    if (event.key === "ArrowLeft") previousPhoto();
-    if (event.key === "ArrowRight") nextPhoto();
+document.addEventListener("keydown",e=>{
+    if(!document.getElementById("photoModal").classList.contains("show"))return;
+    if(e.key==="Escape")closePhotoModal();
+    if(e.key==="ArrowLeft")previousPhoto();
+    if(e.key==="ArrowRight")nextPhoto();
 });
 
 /* RESULTS */
-document.getElementById("resultMarks").addEventListener("input", calculatePercentage);
-document.getElementById("resultTotal").addEventListener("input", calculatePercentage);
+document.getElementById("resultMarks").addEventListener("input",calculatePercentage);
+document.getElementById("resultTotal").addEventListener("input",calculatePercentage);
 
 function calculatePercentage() {
-    const marks = parseFloat(document.getElementById("resultMarks").value);
-    const total = parseFloat(document.getElementById("resultTotal").value);
-
-    const percentageInput = document.getElementById("resultPercentage");
-    const resultInput = document.getElementById("resultStatus");
-
-    if (!isNaN(marks) && !isNaN(total) && total > 0) {
-        const percentage = marks / total * 100;
-        percentageInput.value = percentage.toFixed(2) + "%";
-        resultInput.value = percentage >= 33 ? "Pass" : "Fail";
-    } else {
-        percentageInput.value = "";
-        resultInput.value = "";
+    const marks=Number(document.getElementById("resultMarks").value);
+    const total=Number(document.getElementById("resultTotal").value);
+    if(document.getElementById("resultMarks").value!==""&&document.getElementById("resultTotal").value!==""&&total>0){
+        const percentage=marks/total*100;
+        document.getElementById("resultPercentage").value=percentage.toFixed(2)+"%";
+        document.getElementById("resultStatus").value=percentage>=33?"Pass":"Fail";
+    }else{
+        document.getElementById("resultPercentage").value="";
+        document.getElementById("resultStatus").value="";
     }
 }
 
-/* RESULT PAPER DROPDOWN */
-function loadResultPapersForStudent() {
-    const studentId = document.getElementById("resultStudent").value;
-    const select = document.getElementById("resultPaper");
-    const subjectInput = document.getElementById("resultSubject");
-    const note = document.getElementById("resultDeclaredNote");
-
-    select.innerHTML = '<option value="">Select Question Paper</option>';
-    subjectInput.value = "";
-    note.textContent = "";
-
-    if (!studentId) {
-        select.innerHTML = '<option value="">Select Student First</option>';
-        return;
-    }
-
-    const studentSubmissions = submissions.filter(item =>
-        String(getSubmissionStudentId(item)) === String(studentId)
+function findSubmission(studentId,paperId) {
+    return submissions.find(s=>
+        String(value(s,["studentId","StudentID","Student ID"]))===String(studentId)&&
+        String(value(s,["paperId","PaperID","Paper ID"]))===String(paperId)
     );
+}
 
-    if (!studentSubmissions.length) {
-        select.innerHTML = '<option value="">No submission found</option>';
-        return;
-    }
+function hasDeclaredResult(studentId,paperId) {
+    return results.some(r=>
+        String(value(r,["studentId","StudentID","Student ID"]))===String(studentId)&&
+        String(value(r,["paperId","PaperID","Paper ID"]))===String(paperId)
+    );
+}
 
-    const usedPaperIds = [];
-    let declaredCount = 0;
+function loadResultPapersForStudent() {
+    const studentId=document.getElementById("resultStudent").value;
+    const select=document.getElementById("resultPaper");
+    const note=document.getElementById("resultDeclaredNote");
+    select.innerHTML='<option value="">Select Question Paper</option>';
+    note.textContent="";
+    document.getElementById("resultSubject").value="";
 
-    studentSubmissions.forEach(submission => {
-        const paperId = getSubmissionPaperId(submission);
-        if (!paperId || usedPaperIds.some(id => String(id) === String(paperId))) return;
+    if(!studentId)return;
 
-        usedPaperIds.push(paperId);
+    const seen=new Set();
+    const submitted=submissions.filter(s=>String(value(s,["studentId","StudentID","Student ID"]))===String(studentId));
 
-        if (hasDeclaredResult(studentId, paperId)) {
-            declaredCount++;
-            return;
-        }
-
-        const paper = papers.find(p => String(getPaperId(p)) === String(paperId));
-        const option = document.createElement("option");
-        option.value = paperId;
-
-        option.textContent = paper
-            ? (getPaperCode(paper) ? getPaperCode(paper) + " - " : "") + getPaperTitle(paper)
-            : String(paperId);
-
+    let declared=0;
+    submitted.forEach(s=>{
+        const pid=String(value(s,["paperId","PaperID","Paper ID"]));
+        if(!pid||seen.has(pid))return;
+        seen.add(pid);
+        if(hasDeclaredResult(studentId,pid)){declared++;return;}
+        const paper=papers.find(p=>String(getPaperId(p))===pid);
+        const option=document.createElement("option");
+        option.value=pid;
+        option.textContent=paper?getPaperCode(paper)+" - "+getPaperTitle(paper):pid;
         select.appendChild(option);
     });
 
-    if (select.options.length === 1) {
-        select.innerHTML = '<option value="">All submitted papers have declared results</option>';
-    }
-
-    if (declaredCount > 0) {
-        note.textContent = declaredCount + " paper result already declared and hidden from selection.";
-    }
-
+    if(select.options.length===1)select.innerHTML='<option value="">No undeclared submissions</option>';
+    if(declared)note.textContent=declared+" result(s) already declared.";
     loadSelectedResultPaper();
 }
 
 function loadSelectedResultPaper() {
-    const studentId = document.getElementById("resultStudent").value;
-    const paperId = document.getElementById("resultPaper").value;
-    const subjectInput = document.getElementById("resultSubject");
+    const studentId=document.getElementById("resultStudent").value;
+    const paperId=document.getElementById("resultPaper").value;
+    if(!studentId||!paperId)return;
 
-    if (!studentId || !paperId) {
-        subjectInput.value = "";
-        return;
+    const paper=papers.find(p=>String(getPaperId(p))===String(paperId));
+    const submission=findSubmission(studentId,paperId);
+    let subjectName="";
+
+    if(submission){
+        const sid=value(submission,["subjectId","SubjectID","Subject ID"]);
+        const subject=subjects.find(s=>String(getSubjectId(s))===String(sid));
+        if(subject)subjectName=getSubjectName(subject);
+    }
+    if(!subjectName&&paper){
+        const subject=subjects.find(s=>String(getSubjectId(s))===String(getPaperSubjectId(paper)));
+        if(subject)subjectName=getSubjectName(subject);
     }
 
-    const submission = findSubmission(studentId, paperId);
-    const paper = papers.find(p => String(getPaperId(p)) === String(paperId));
-
-    let subjectName = submission ? getSubmissionSubjectName(submission) : "";
-
-    if (!subjectName && submission) {
-        const subject = subjects.find(s =>
-            String(getSubjectId(s)) === String(getSubmissionSubjectId(submission))
-        );
-        if (subject) subjectName = getSubjectName(subject);
-    }
-
-    if (!subjectName && paper) {
-        const subject = subjects.find(s =>
-            String(getSubjectId(s)) === String(getPaperSubjectId(paper))
-        );
-        if (subject) subjectName = getSubjectName(subject);
-    }
-
-    subjectInput.value = subjectName || "Subject not found";
-
-    if (paper) {
-        const total = getPaperTotalMarks(paper);
-        if (total && !document.getElementById("resultTotal").value) {
-            document.getElementById("resultTotal").value = total;
-            calculatePercentage();
-        }
+    document.getElementById("resultSubject").value=subjectName;
+    if(paper&&!document.getElementById("resultTotal").value){
+        document.getElementById("resultTotal").value=getPaperTotalMarks(paper);
+        calculatePercentage();
     }
 }
 
 async function saveResult() {
-    const studentId = document.getElementById("resultStudent").value;
-    const paperId = document.getElementById("resultPaper").value;
-    const marks = document.getElementById("resultMarks").value;
-    const total = document.getElementById("resultTotal").value;
-    const remarks = document.getElementById("resultRemarks").value.trim();
+    const studentId=document.getElementById("resultStudent").value;
+    const paperId=document.getElementById("resultPaper").value;
+    const marks=document.getElementById("resultMarks").value;
+    const total=document.getElementById("resultTotal").value;
+    const remarks=document.getElementById("resultRemarks").value.trim();
 
-    const marksNumber = parseFloat(marks);
-    const totalNumber = parseFloat(total);
-
-    if (!studentId || !paperId || marks === "" || total === "" ||
-        isNaN(marksNumber) || isNaN(totalNumber) || totalNumber <= 0) {
-        showMessage("Please fill all required result details.", "error");
-        return;
+    if(!studentId||!paperId||marks===""||total===""){
+        showMessage("Complete all result details.","error");return;
+    }
+    if(Number(marks)<0||Number(total)<=0||Number(marks)>Number(total)){
+        showMessage("Enter valid marks and total marks.","error");return;
+    }
+    if(hasDeclaredResult(studentId,paperId)){
+        showMessage("A result already exists for this student and paper.","error");return;
+    }
+    if(!findSubmission(studentId,paperId)){
+        showMessage("No submission found for this student and paper.","error");return;
     }
 
-    if (marksNumber < 0 || marksNumber > totalNumber) {
-        showMessage("Marks must be between 0 and Total Marks.", "error");
-        return;
-    }
+    const percentage=(Number(marks)/Number(total)*100).toFixed(2)+"%";
+    const result=Number(marks)/Number(total)*100>=33?"Pass":"Fail";
 
-    if (hasDeclaredResult(studentId, paperId)) {
-        showMessage("A result is already declared for this student and paper.", "error");
-        return;
-    }
-
-    const submission = findSubmission(studentId, paperId);
-
-    if (!submission) {
-        showMessage("Result cannot be saved because no student submission was found.", "error");
-        return;
-    }
-
-    const percentage = (marksNumber / totalNumber * 100).toFixed(2) + "%";
-    const result = marksNumber / totalNumber * 100 >= 33 ? "Pass" : "Fail";
-
-    try {
-        await api("saveResult", {
-            studentId,
-            paperId,
-            marks:marksNumber,
-            totalMarks:totalNumber,
-            percentage,
-            result,
-            remarks
-        });
-
-        showMessage("Result saved successfully.");
-
-        document.getElementById("resultMarks").value = "";
-        document.getElementById("resultTotal").value = "";
-        document.getElementById("resultPercentage").value = "";
-        document.getElementById("resultStatus").value = "";
-        document.getElementById("resultRemarks").value = "";
-
+    try{
+        await api("saveResult",{studentId,paperId,marks:Number(marks),totalMarks:Number(total),percentage,result,remarks});
+        document.getElementById("resultMarks").value="";
+        document.getElementById("resultTotal").value="";
+        document.getElementById("resultPercentage").value="";
+        document.getElementById("resultStatus").value="";
+        document.getElementById("resultRemarks").value="";
         await refreshData();
-    } catch (error) {
-        showMessage(error.message, "error");
-    }
+        showMessage("Result saved successfully.");
+    }catch(e){showMessage(e.message,"error");}
 }
 
-/* RENDER RESULTS */
 function renderResults() {
-    const body = document.getElementById("resultTableBody");
+    const body=document.getElementById("resultTableBody");
+    if(!results.length){body.innerHTML='<tr><td colspan="8" class="empty">No results found.</td></tr>';return;}
 
-    if (!results.length) {
-        body.innerHTML = '<tr><td colspan="9" class="empty">No results found.</td></tr>';
-        return;
-    }
-
-    body.innerHTML = results.map(item => {
-        const studentId = value(item, ["studentId","StudentID","Student ID","StudentId"]);
-        const paperId = value(item, ["paperId","PaperID","Paper ID","PaperId"]);
-
-        const student = students.find(s => String(getStudentId(s)) === String(studentId));
-        const paper = papers.find(p => String(getPaperId(p)) === String(paperId));
-        const submission = findSubmission(studentId, paperId);
-
-        const studentName = student ? getStudentName(student) : studentId;
-        const paperName = paper ? getPaperCode(paper) + " - " + getPaperTitle(paper) : paperId;
-
-        let subjectName = submission ? getSubmissionSubjectName(submission) : "";
-
-        if (!subjectName && submission) {
-            const subject = subjects.find(s =>
-                String(getSubjectId(s)) === String(getSubmissionSubjectId(submission))
-            );
-            if (subject) subjectName = getSubjectName(subject);
-        }
-
-        if (!subjectName && paper) {
-            const subject = subjects.find(s =>
-                String(getSubjectId(s)) === String(getPaperSubjectId(paper))
-            );
-            if (subject) subjectName = getSubjectName(subject);
-        }
-
-        const marks = value(item, ["marks","Marks","marksObtained","Marks Obtained"]);
-        const total = value(item, ["totalMarks","TotalMarks","Total Marks"]);
-        const percentage = value(item, ["percentage","Percentage"]);
-        const result = value(item, ["result","Result"]);
-        const remarks = value(item, ["remarks","Remarks"]);
-        const submissionStatus = submission
-            ? value(submission, ["status","Status"]) || "Submitted"
-            : "Submission not found";
-
+    body.innerHTML=results.map(r=>{
+        const sid=value(r,["studentId","StudentID","Student ID"]);
+        const pid=value(r,["paperId","PaperID","Paper ID"]);
+        const student=students.find(s=>String(getStudentId(s))===String(sid));
+        const paper=papers.find(p=>String(getPaperId(p))===String(pid));
+        const subject=paper&&subjects.find(s=>String(getSubjectId(s))===String(getPaperSubjectId(paper)));
         return `<tr>
-            <td>${escapeHtml(studentName)}</td>
-            <td>${escapeHtml(subjectName || "Subject not found")}</td>
-            <td>${escapeHtml(paperName)}</td>
-            <td>${escapeHtml(marks)}</td>
-            <td>${escapeHtml(total)}</td>
-            <td>${escapeHtml(percentage)}</td>
-            <td><span class="badge ${String(result).toLowerCase() === "pass" ? "badge-published" : "badge-unpublished"}">${escapeHtml(result)}</span></td>
-            <td>${escapeHtml(remarks)}</td>
-            <td><span class="${submission ? "submission-linked" : "submission-not-linked"}">${escapeHtml(submissionStatus)}</span></td>
+            <td>${escapeHtml(student?getStudentName(student):sid)}</td>
+            <td>${escapeHtml(subject?getSubjectName(subject):"")}</td>
+            <td>${escapeHtml(paper?getPaperTitle(paper):pid)}</td>
+            <td>${escapeHtml(value(r,["marks","Marks"]))}</td>
+            <td>${escapeHtml(value(r,["totalMarks","TotalMarks","Total Marks"]))}</td>
+            <td>${escapeHtml(value(r,["percentage","Percentage"]))}</td>
+            <td>${escapeHtml(value(r,["result","Result"]))}</td>
+            <td>${escapeHtml(value(r,["remarks","Remarks"]))}</td>
         </tr>`;
     }).join("");
 }
 
-/* LOGOUT */
 function logout() {
-    if (!confirm("Are you sure you want to logout?")) return;
-
+    if(!confirm("Are you sure you want to logout?"))return;
     closePhotoModal();
-
     localStorage.removeItem("examPortalToken");
     sessionStorage.removeItem("examPortalToken");
-
     localStorage.removeItem("admin");
     sessionStorage.removeItem("admin");
     localStorage.removeItem("adminId");
@@ -1284,10 +815,10 @@ function logout() {
     localStorage.removeItem("adminID");
     sessionStorage.removeItem("adminID");
     sessionStorage.removeItem("examPortalRole");
-
-    window.location.href = "index.html";
+    window.location.href="index.html";
 }
-</script>
 
+window.addEventListener("load",refreshData);
+</script>
 </body>
 </html>
